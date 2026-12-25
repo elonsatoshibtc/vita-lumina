@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vita Lumina — Dëshmi Klinike Transparente</title>
+  <meta name="description" content="Vita Lumina — dëshmi klinike transparente nga provat klinike në SHBA. Të dhëna të provuara, të bëra të qarta për të gjithë." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ CINEMATIC INTRO ============ -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <video id="introVideo" src="assets/intro.mp4" muted playsinline preload="auto"></video>
+    <div class="intro-shade"></div>
+    <button id="skipIntro" class="intro-skip" type="button">Kalo intro →</button>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#" id="brandHome">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span class="brand-name">Vita <em>Lumina</em></span>
+      </a>
+      <p class="brand-tag">Dëshmi klinike me transparentim të plotë</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO + SEARCH ============ -->
+    <section class="hero">
+      <div class="wrap">
+        <h1>Dëshmi klinike transparente<br />për çdo diagnozë</h1>
+        <p class="hero-sub">Kërko në mijëra prova klinike nga ClinicalTrials.gov — të dhëna zyrtare, të bëra të qarta për të gjithë.</p>
+
+        <form id="searchForm" class="search" autocomplete="off">
+          <label class="sr-only" for="q">Gjendja mjekësore</label>
+          <input id="q" type="text" placeholder="Kërko sipas sëmundjes… p.sh. diabetes, Alzheimer, cancer" />
+          <button type="submit" class="btn-primary">Kërko Prova</button>
+        </form>
+
+        <div class="categories" id="categories" aria-label="Kategori të zakonshme">
+          <span class="cat-label">Eksploro:</span>
+          <!-- chips injected by JS -->
+        </div>
+
+        <div class="filters" id="filters">
+          <div class="filter-field">
+            <label for="fStatus">Gjendja</label>
+            <select id="fStatus">
+              <option value="">Të gjitha gjendjet</option>
+              <option value="RECRUITING">Në rekrutim</option>
+              <option value="NOT_YET_RECRUITING">Ende pa rekrutim</option>
+              <option value="ACTIVE_NOT_RECRUITING">Aktive, pa rekrutim</option>
+              <option value="ENROLLING_BY_INVITATION">Regjistrim me ftesë</option>
+              <option value="COMPLETED">Përfunduar</option>
+              <option value="SUSPENDED">Pezulluar</option>
+              <option value="TERMINATED">Përfunduar para kohe</option>
+              <option value="WITHDRAWN">Tërhequr</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="fPhase">Faza</label>
+            <select id="fPhase">
+              <option value="">Të gjitha fazat</option>
+              <option value="EARLY_PHASE1">Faza e hershme 1</option>
+              <option value="PHASE1">Faza 1</option>
+              <option value="PHASE1_PHASE2">Faza 1–2</option>
+              <option value="PHASE2">Faza 2</option>
+              <option value="PHASE2_PHASE3">Faza 2–3</option>
+              <option value="PHASE3">Faza 3</option>
+              <option value="PHASE4">Faza 4</option>
+              <option value="NA">Nuk aplikohet</option>
+            </select>
+          </div>
+          <div class="filter-field wide">
+            <label for="fCountry">Shteti</label>
+            <input id="fCountry" type="text" placeholder="p.sh. Albania, Germany, United States" />
+          </div>
+          <label class="filter-check">
+            <input id="fResults" type="checkbox" />
+            <span>Vetëm provat me rezultate të publikuara</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats wrap" id="stats" hidden>
+      <div class="stat-total">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-cap">rezultate të ngarkuara</span>
+      </div>
+      <div class="stat-groups">
+        <div class="stat-group">
+          <h3>Sipas gjendjes</h3>
+          <div class="stat-chips" id="statStatus"></div>
+        </div>
+        <div class="stat-group">
+          <h3>Sipas fazës</h3>
+          <div class="stat-chips" id="statPhase"></div>
+        </div>
+      </div>
+      <p class="stat-note">Statistikat llogariten nga rezultatet e ngarkuara në këtë faqe (API-ja nuk kthen numrin total).</p>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="results wrap" id="resultsSection">
+      <div id="statusLine" class="status-line">
+        <p class="hint">Përdor kërkimin për të gjetur prova klinike — ose zgjidh një kategori më sipër.</p>
+      </div>
+      <div id="results" class="cards"></div>
+      <div class="load-more-row" id="loadMoreRow" hidden>
+        <button id="loadMore" class="btn-secondary" type="button">Ngarko më shumë</button>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about wrap">
+      <h2>Si funksionon Vita Lumina</h2>
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>1. Kërko</h3>
+          <p>Shkruaj sëmundjen ose gjendjen që të intereson. Kërkimi bëhet drejtpërdrejt në regjistrin zyrtar amerikan të provave klinike.</p>
+        </div>
+        <div class="about-card">
+          <h3>2. Filtro</h3>
+          <p>Ngushto rezultatet sipas gjendjes së rekrutimit, fazës së provës dhe shtetit ku zhvillohet prova.</p>
+        </div>
+        <div class="about-card">
+          <h3>3. Lexo qartë</h3>
+          <p>Çdo provë hapet me përmbledhje, kritere, vendndodhje dhe kontakte — të dhëna reale, pa ndërmjetës.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="footer-brand">Vita Lumina — Dëshmi klinike me transparentim të plotë</p>
+      <p>Të dhënat vijnë nga <a href="https://clinicaltrials.gov" target="_blank" rel="noopener">ClinicalTrials.gov</a> (U.S. National Library of Medicine) dhe përditësohen drejtpërdrejt nga regjistri zyrtar.</p>
+      <p class="footer-note">Ky aplikacion nuk jep këshilla mjekësore. Për pjesëmarrje në një provë klinike, fol me mjekun tënd.</p>
+      <p class="footer-note">Kodi burimor (MIT) — <span id="sourceNote">lidhja me GitHub do të shtohet pas publikimit.</span></p>
+    </div>
+  </footer>
+
+  <!-- ============ DETAIL MODAL ============ -->
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-panel">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Mbyll">✕</button>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
