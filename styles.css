@@ -108,6 +108,29 @@ a { color: var(--teal); }
 }
 .hero-sub { color: #d9e6e1; font-size: 18.5px; max-width: 660px; margin: 0 0 28px; }
 
+/* ---------- Universe lights: drifting nebula, shooting stars, slow starfield ---------- */
+.hero-nebula { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.nebula { position: absolute; width: 560px; height: 560px; border-radius: 50%; filter: blur(70px); }
+.nebula.n1 { top: -180px; left: -120px; background: radial-gradient(circle, rgba(139, 92, 246, .45), transparent 65%); animation: nebulaDrift1 26s ease-in-out infinite alternate; }
+.nebula.n2 { bottom: -220px; right: -100px; background: radial-gradient(circle, rgba(45, 212, 191, .35), transparent 65%); animation: nebulaDrift2 32s ease-in-out infinite alternate; }
+@keyframes nebulaDrift1 { from { transform: translate(0, 0); } to { transform: translate(140px, 60px); } }
+@keyframes nebulaDrift2 { from { transform: translate(0, 0); } to { transform: translate(-120px, -50px); } }
+.shooting {
+  position: absolute; z-index: 1; width: 130px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .9) 70%, #fff);
+  transform: rotate(-18deg); opacity: 0; pointer-events: none;
+  animation: shoot 11s linear infinite;
+}
+.shooting.s1 { top: 14%; left: 62%; animation-delay: 2s; }
+.shooting.s2 { top: 26%; left: 30%; animation-delay: 7s; }
+@keyframes shoot {
+  0%, 82% { opacity: 0; transform: rotate(-18deg) translateX(0); }
+  84% { opacity: 1; }
+  92%, 100% { opacity: 0; transform: rotate(-18deg) translateX(-260px); }
+}
+.hero-stars { animation: starDrift 40s ease-in-out infinite alternate; }
+@keyframes starDrift { from { transform: translateX(-12px); } to { transform: translateX(14px); } }
+
 /* ---------- Hero lights (video-downloader style: moving beam, glow, twinkling stars) ---------- */
 .hero-lights, .hero-stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
 .hero-lights .beam {
@@ -163,7 +186,8 @@ a { color: var(--teal); }
 }
 @keyframes btnShine { 0%, 55% { left: -60%; } 90%, 100% { left: 130%; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero-lights .beam, .hero-lights .glow, .hero-stars i, .btn-primary::after { animation: none; }
+  .hero-lights .beam, .hero-lights .glow, .hero-stars i, .btn-primary::after,
+  .nebula, .shooting, .hero-stars { animation: none; }
 }
 .btn-primary:hover { background: #0d655e; }
 .btn-primary:disabled { opacity: .6; cursor: wait; }
